@@ -22,16 +22,6 @@
       "source": "/cards/:path*",
       "destination": "https://listendeck.vercel.app/cards/:path*",
       "permanent": true
-    },
-    {
-      "source": "/match",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/match/:path*",
-      "destination": "/",
-      "permanent": false
     }
   ],
   "headers": [

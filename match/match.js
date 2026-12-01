@@ -8,6 +8,7 @@
 
 import * as htmlToImage from 'html-to-image';
 import '../js/icons.js';
+import { fetchLastfm, hasLastfmApiKey, initApiKeyManager, openApiKeyModal } from '../js/lastfmApi.js';
 
 function escapeHTML(str) {
   if (!str) return "";
@@ -42,8 +43,6 @@ function getAffinityTier(percentage) {
 
 const SUN_ICON = `<animate-icons name="sun" size="24"></animate-icons>`;
 const MOON_ICON = `<animate-icons name="moon" size="24"></animate-icons>`;
-
-const lastfmBaseUrl = "https://bubblefm.snw-mint.workers.dev/data";
 
 function isPlaceholderImage(url) {
   if (!url) return true;
@@ -274,6 +273,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   setTheme(currentTheme);
   initFaqModal();
+  initApiKeyManager();
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
@@ -307,35 +307,49 @@ document.addEventListener("DOMContentLoaded", async () => {
     shareToggle.addEventListener("click", () => handleShareMatch(user1, user2));
   }
 
-  try {
-    const [
-      info1Res,
-      info2Res,
-      artists1Res,
-      artists2Res,
-      tracks1Res,
-      tracks2Res,
-      albums1Res,
-      albums2Res,
-    ] = await Promise.all([
-      fetch(`${lastfmBaseUrl}?method=user.getinfo&user=${user1}&_t=${Date.now()}`),
-      fetch(`${lastfmBaseUrl}?method=user.getinfo&user=${user2}&_t=${Date.now()}`),
-      fetch(`${lastfmBaseUrl}?method=user.gettopartists&user=${user1}&period=1month&limit=100&_t=${Date.now()}`),
-      fetch(`${lastfmBaseUrl}?method=user.gettopartists&user=${user2}&period=1month&limit=100&_t=${Date.now()}`),
-      fetch(`${lastfmBaseUrl}?method=user.gettoptracks&user=${user1}&period=1month&limit=10&_t=${Date.now()}`),
-      fetch(`${lastfmBaseUrl}?method=user.gettoptracks&user=${user2}&period=1month&limit=10&_t=${Date.now()}`),
-      fetch(`${lastfmBaseUrl}?method=user.gettopalbums&user=${user1}&period=1month&limit=10&_t=${Date.now()}`),
-      fetch(`${lastfmBaseUrl}?method=user.gettopalbums&user=${user2}&period=1month&limit=10&_t=${Date.now()}`)
-    ]);
+  async function loadMatchData() {
+    if (!hasLastfmApiKey()) {
+      openApiKeyModal({ onSaved: () => loadMatchData() });
+      return;
+    }
 
-    const info1 = await info1Res.json();
-    const info2 = await info2Res.json();
-    const artists1Data = await artists1Res.json();
-    const artists2Data = await artists2Res.json();
-    const tracks1Data = await tracks1Res.json();
-    const tracks2Data = await tracks2Res.json();
-    const albums1Data = await albums1Res.json();
-    const albums2Data = await albums2Res.json();
+    try {
+      const [
+        info1Res,
+        info2Res,
+        artists1Res,
+        artists2Res,
+        tracks1Res,
+        tracks2Res,
+        albums1Res,
+        albums2Res,
+      ] = await Promise.all([
+        fetchLastfm({ method: "user.getinfo", user: user1 }),
+        fetchLastfm({ method: "user.getinfo", user: user2 }),
+        fetchLastfm({ method: "user.gettopartists", user: user1, period: "1month", limit: 100 }),
+        fetchLastfm({ method: "user.gettopartists", user: user2, period: "1month", limit: 100 }),
+        fetchLastfm({ method: "user.gettoptracks", user: user1, period: "1month", limit: 10 }),
+        fetchLastfm({ method: "user.gettoptracks", user: user2, period: "1month", limit: 10 }),
+        fetchLastfm({ method: "user.gettopalbums", user: user1, period: "1month", limit: 10 }),
+        fetchLastfm({ method: "user.gettopalbums", user: user2, period: "1month", limit: 10 }),
+      ]);
+
+      const info1 = await info1Res.json();
+      const info2 = await info2Res.json();
+      const keyError = [info1, info2].find((res) => res?.error === 10 || res?.error === 26);
+      if (keyError) {
+        openApiKeyModal({
+          errorMessage: keyError.message || "Invalid Last.fm API key.",
+          onSaved: () => loadMatchData(),
+        });
+        return;
+      }
+      const artists1Data = await artists1Res.json();
+      const artists2Data = await artists2Res.json();
+      const tracks1Data = await tracks1Res.json();
+      const tracks2Data = await tracks2Res.json();
+      const albums1Data = await albums1Res.json();
+      const albums2Data = await albums2Res.json();
 
     if (info1.user) {
       document.getElementById("userDisplayName1").textContent = info1.user.name;
@@ -600,9 +614,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         albums: topAlbums2,
       },
     });
-  } catch (error) {
-    console.error("Error fetching match data:", error);
+    } catch (error) {
+      console.error("Error fetching match data:", error);
+    }
   }
+
+  await loadMatchData();
 });
 
 function initReportGenerator(matchContext) {

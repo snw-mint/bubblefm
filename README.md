@@ -8,12 +8,12 @@
   <strong>A clean, experimental dashboard to explore your monthly Last.fm stats.</strong>
 </p>
 
-> [!WARNING]
-> **Shutdown Notice (December 1):** BubbleFM will be shut down and archived on **December 1** with its source code preserved. Last.fm announced that holding a Last.fm API key will require a paid [Last.fm Pro subscription](https://support.last.fm/t/api-keys-will-require-pro-from-1st-december/121030). Because this project is 100% free and generates no revenue, keeping the hosted service online is not sustainable.
+> [!NOTE]
+> **Archived (BYOK Mode):** The hosted version of BubbleFM was discontinued on **December 1** after Last.fm began requiring a paid [Last.fm Pro subscription](https://support.last.fm/t/api-keys-will-require-pro-from-1st-december/121030) to keep API keys active.
 >
-> **Running Locally (BYOK):** Even after the hosted version shuts down, the project remains functional locally on `localhost` (`http://localhost:5173`) under a **BYOK (Bring Your Own Key)** model. **Lyrics** and **Cards** work out of the box without a Last.fm key, while **Charts** and **TasteMatch** work locally using your own Last.fm Pro API key.
+> **Running Locally (BYOK):** BubbleFM remains functional locally under a **BYOK (Bring Your Own Key)** model. All requests go directly from your browser to `ws.audioscrobbler.com` using your own Last.fm API key (set via the key button in the UI or `VITE_LASTFM_API_KEY` in `.env.local`).
 >
-> **Migration to ListenDeck:** This tool is being migrated for free to [**ListenDeck**](https://github.com/snw-mint/listendeck), which will work powered by **ListenBrainz** instead of Last.fm.
+> **Migrated to ListenDeck:** Charts, TasteMatch, Lyrics, and Cards are available for free on [**ListenDeck**](https://listendeck.vercel.app/), powered by **ListenBrainz** (you can keep using Last.fm by syncing your scrobbles with ListenBrainz).
 
 ## About
 
@@ -48,7 +48,7 @@ To run the project locally:
    ```bash
    npm run dev
    ```
-   The app will run locally at `http://localhost:5173` (`Lyrics` and `Cards` work without Last.fm; `Charts` and `TasteMatch` require a valid Last.fm Pro API key/endpoint).
+   The app will run locally at `http://localhost:5173`. Enter your own Last.fm API key via the key icon in the header, or set `VITE_LASTFM_API_KEY` in `.env.local` (see `.env.example`).
 
 ## License
 

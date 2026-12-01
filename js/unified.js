@@ -8,6 +8,7 @@
 
 import * as htmlToImage from 'html-to-image';
 import './icons.js';
+import { fetchLastfm, hasLastfmApiKey, initApiKeyManager, openApiKeyModal } from './lastfmApi.js';
 
 const SUN_ICON = `<animate-icons name="sun" size="24"></animate-icons>`;
 const MOON_ICON = `<animate-icons name="moon" size="24"></animate-icons>`;
@@ -45,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initFaqModal();
+  initApiKeyManager();
 
   const pb = document.getElementById("promoBanner");
   if (pb) {
@@ -242,13 +244,22 @@ document.addEventListener("DOMContentLoaded", () => {
     formUsername.addEventListener("submit", (e) => {
       e.preventDefault();
       const userInput = document.getElementById("userInput").value.trim();
-      if (userInput) {
+      if (!userInput) return;
+
+      const navigateToCharts = () => {
         sessionStorage.setItem("lastfm_user", userInput);
         sessionStorage.setItem("lastfm_period", selectedPeriod);
         sessionStorage.setItem("lastfm_offset", selectedOffset.toString());
         const timeVal = selectedOffset === -1 ? "past" : "current";
         window.location.href = `result.html?user=${encodeURIComponent(userInput)}&period=${encodeURIComponent(selectedPeriod)}&time=${timeVal}`;
+      };
+
+      if (!hasLastfmApiKey()) {
+        openApiKeyModal({ onSaved: navigateToCharts });
+        return;
       }
+
+      navigateToCharts();
     });
   }
 
@@ -276,9 +287,19 @@ document.addEventListener("DOMContentLoaded", () => {
           }
           return;
         }
-        sessionStorage.setItem("lastfm_user1", userInput1);
-        sessionStorage.setItem("lastfm_user2", userInput2);
-        window.location.href = `result.html?user1=${encodeURIComponent(userInput1)}&user2=${encodeURIComponent(userInput2)}`;
+
+        const navigateToMatch = () => {
+          sessionStorage.setItem("lastfm_user1", userInput1);
+          sessionStorage.setItem("lastfm_user2", userInput2);
+          window.location.href = `result.html?user1=${encodeURIComponent(userInput1)}&user2=${encodeURIComponent(userInput2)}`;
+        };
+
+        if (!hasLastfmApiKey()) {
+          openApiKeyModal({ onSaved: navigateToMatch });
+          return;
+        }
+
+        navigateToMatch();
       }
     });
   }
@@ -450,16 +471,17 @@ function formatVibeTag(tag) {
     .join("");
 }
 
-async function fetchTopVibeTag(artists, lastfmBaseUrl) {
+async function fetchTopVibeTag(artists) {
   if (!artists || artists.length === 0) return null;
   const topArtists = artists.slice(0, 5);
   const tagScores = {};
 
   const promises = topArtists.map(async (artist) => {
     try {
-      const res = await fetch(
-        `${lastfmBaseUrl}?method=artist.gettoptags&artist=${encodeURIComponent(artist.name)}&_t=${Date.now()}`
-      );
+      const res = await fetchLastfm({
+        method: "artist.gettoptags",
+        artist: artist.name,
+      });
       if (!res.ok) return;
       const json = await res.json();
       let rawTags = json.toptags?.tag || [];
@@ -666,6 +688,7 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initFaqModal);
 } else {
   initFaqModal();
+  initApiKeyManager();
 }
 
 function initGlobalTooltip() {
@@ -764,9 +787,14 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
     }
   }
 
-  try {
-    const lastfmBaseUrl = "https://bubblefm.snw-mint.workers.dev/data";
+  if (!hasLastfmApiKey()) {
+    openApiKeyModal({
+      onSaved: () => fetchAndRenderData(username, period, offset),
+    });
+    return;
+  }
 
+  try {
     let from, to;
     const now = new Date();
     let subtitleText = "";
@@ -823,15 +851,22 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
 
     if (period === "year") {
       const [userInfoRes, countRes, artistsRes, tracksRes, albumsRes] = await Promise.all([
-        fetch(`${lastfmBaseUrl}?method=user.getinfo&user=${username}&_t=${Date.now()}`),
-        fetch(`${lastfmBaseUrl}?method=user.getrecenttracks&user=${username}&limit=1&from=${from}&to=${to}&_t=${Date.now()}`),
-        fetch(`${lastfmBaseUrl}?method=user.gettopartists&user=${username}&period=12month&limit=10&_t=${Date.now()}`),
-        fetch(`${lastfmBaseUrl}?method=user.gettoptracks&user=${username}&period=12month&limit=10&_t=${Date.now()}`),
-        fetch(`${lastfmBaseUrl}?method=user.gettopalbums&user=${username}&period=12month&limit=10&_t=${Date.now()}`),
+        fetchLastfm({ method: "user.getinfo", user: username }),
+        fetchLastfm({ method: "user.getrecenttracks", user: username, limit: 1, from, to }),
+        fetchLastfm({ method: "user.gettopartists", user: username, period: "12month", limit: 10 }),
+        fetchLastfm({ method: "user.gettoptracks", user: username, period: "12month", limit: 10 }),
+        fetchLastfm({ method: "user.gettopalbums", user: username, period: "12month", limit: 10 }),
       ]);
 
       const countData = await countRes.json();
       userInfo = await userInfoRes.json();
+      if (userInfo?.error === 10 || userInfo?.error === 26) {
+        openApiKeyModal({
+          errorMessage: userInfo.message || "Invalid Last.fm API key.",
+          onSaved: () => fetchAndRenderData(username, period, offset),
+        });
+        return;
+      }
       const artistsData = await artistsRes.json();
       const tracksData = await tracksRes.json();
       const albumsData = await albumsRes.json();
@@ -862,11 +897,18 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
       }));
     } else {
       const [userInfoRes, firstPageRes] = await Promise.all([
-        fetch(`${lastfmBaseUrl}?method=user.getinfo&user=${username}&_t=${Date.now()}`),
-        fetch(`${lastfmBaseUrl}?method=user.getrecenttracks&user=${username}&limit=200&from=${from}&to=${to}&_t=${Date.now()}`),
+        fetchLastfm({ method: "user.getinfo", user: username }),
+        fetchLastfm({ method: "user.getrecenttracks", user: username, limit: 200, from, to }),
       ]);
 
       userInfo = await userInfoRes.json();
+      if (userInfo?.error === 10 || userInfo?.error === 26) {
+        openApiKeyModal({
+          errorMessage: userInfo.message || "Invalid Last.fm API key.",
+          onSaved: () => fetchAndRenderData(username, period, offset),
+        });
+        return;
+      }
       const firstPageData = await firstPageRes.json();
 
       officialTotalScrobbles = parseInt(firstPageData.recenttracks?.["@attr"]?.total || "0", 10);
@@ -884,7 +926,7 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
         const pagePromises = [];
         for (let i = 2; i <= pagesToFetch; i++) {
           pagePromises.push(
-            fetch(`${lastfmBaseUrl}?method=user.getrecenttracks&user=${username}&limit=200&page=${i}&from=${from}&to=${to}&_t=${Date.now()}`)
+            fetchLastfm({ method: "user.getrecenttracks", user: username, limit: 200, page: i, from, to })
               .then((res) => (res.ok ? res.json() : null))
               .catch(() => null)
           );
@@ -948,7 +990,7 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
 
     if (artists.length > 0) {
       assetPromises.push(
-        fetchTopVibeTag(artists, lastfmBaseUrl)
+        fetchTopVibeTag(artists)
           .then((v) => {
             vibeTag = v;
           })
