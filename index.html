@@ -1,48 +1,28 @@
 <!doctype html>
-<!--
- - BubbleFM
- - Copyright (c) 2026 SnowMint
- - Licensed under the GNU General Public License v3.0 (GPL-3.0)
- - You should have received a copy of the GNU General Public License along with this program.
- - If not, see <https://www.gnu.org/licenses/>.
- -->
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>BubbleFM - Last.fm Charts & Milestone Counter Visualizer</title>
-  <meta name="title" content="BubbleFM - Last.fm Charts & Milestone Counter Visualizer" />
+  <title>BubbleFM - Service Discontinued</title>
+  <meta name="title" content="BubbleFM - Service Discontinued" />
   <meta name="description"
-    content="Generate aesthetic, shareable reports of your Last.fm scrobbles, top artists, tracks, and track your listening milestones." />
-  <meta name="keywords"
-    content="last.fm, lastfm stats, music charts, scrobble report, lastfm counter, milestone tracker, instagram stories music, top artists generator, bubblefm" />
+    content="BubbleFM has been discontinued. Continue using Charts, Match, Lyrics, and Cards for free on ListenDeck." />
   <meta name="author" content="Snow Mint" />
-  <meta name="robots" content="index, follow" />
-  <meta name="google-site-verification" content="INRnzFb4AbVj1mSMq1vreNU8lQLwzkFZxYyoBZaA-uM" />
+  <meta name="robots" content="noindex, nofollow" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bubblefm.vercel.app/" />
-  <meta property="og:title" content="BubbleFM - Last.fm Stats & Milestone Visualizer" />
+  <meta property="og:title" content="BubbleFM - Service Discontinued" />
   <meta property="og:description"
-    content="Generate aesthetic, shareable reports of your Last.fm scrobbles, top artists, tracks, and track your listening milestones." />
+    content="BubbleFM has been discontinued. Continue using Charts, Match, Lyrics, and Cards for free on ListenDeck." />
   <meta property="og:image" content="https://bubblefm.vercel.app/assets/images/og-image.jpg" />
-
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://bubblefm.vercel.app/" />
-  <meta property="twitter:title" content="BubbleFM - Last.fm Stats & Milestone Visualizer" />
-  <meta property="twitter:description"
-    content="Generate aesthetic, shareable reports of your Last.fm scrobbles, top artists, tracks, and track your listening milestones." />
-  <meta property="twitter:image" content="https://bubblefm.vercel.app/assets/images/og-image.jpg" />
 
   <meta name="theme-color" content="#B90000" />
   <meta name="application-name" content="BubbleFM" />
   <meta name="apple-mobile-web-app-title" content="BubbleFM" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
 
-  <link rel="canonical" href="https://bubblefm.vercel.app/" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -58,183 +38,82 @@
 </head>
 
 <body>
-  <header class="home-header floating-header">
-    <div class="header-brand-group">
-      <a href="index.html" class="logo-container">
-        <img src="logo.svg" alt="BubbleFM Logo" class="logo-icon" />
-        <span class="logo-text">
-          <span class="brand-bubble">Bubble</span>
-          <span class="brand-fm">FM</span>
+  <main class="main-container sunset-page-main">
+    <section class="landing-card sunset-page-card">
+      <span class="sunset-badge">
+        <span class="sunset-badge-icon" aria-hidden="true">
+          <animate-icons name="triangle-alert" size="22"></animate-icons>
         </span>
-      </a>
-      <div class="header-divider"></div>
-      <nav class="header-nav">
-        <a href="index.html" class="nav-link active">Charts</a>
-        <a href="match/" class="nav-link">Match</a>
-        <a href="lyrics/" class="nav-link">Lyrics</a>
-        <a href="cards/" class="nav-link">Cards</a>
-      </nav>
-    </div>
-    <div class="header-actions">
-      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme"></button>
-      <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer" class="bmac-link-btn"
-        aria-label="Buy Me a Coffee" title="Buy Me a Coffee">
-        <animate-icons name="coffee" size="24"></animate-icons>
-      </a>
-      <a href="https://github.com/snw-mint/bubblefm" target="_blank" rel="noopener noreferrer" class="github-link-btn"
-        aria-label="GitHub Repository" title="GitHub Repository">
-        <animate-icons name="github" size="24"></animate-icons>
-      </a>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
-        <animate-icons name="menu" size="24"></animate-icons>
-      </button>
-    </div>
-  </header>
+        <span class="sunset-badge-text">
+          <span class="sunset-badge-title">Notice</span>
+          <span class="sunset-badge-subtitle">Service Discontinued</span>
+        </span>
+      </span>
 
-  <main class="main-container">
-    <section class="landing-card">
-      <h1 class="landing-title">Visualize your Last.fm <span id="dynamicWord"
-          class="highlight-serif dynamic-word">Charts</span></h1>
-      <p class="landing-subtitle">
-        Enter your Last.fm username to generate aesthetic charts of your top artists, tracks, and total listening
-        time.
+      <h1 class="landing-title sunset-page-title">BubbleFM is no longer <span class="highlight-serif">available</span></h1>
+
+      <p class="sunset-page-thanks">
+        Thank you to everyone who used, shared, and supported BubbleFM.
       </p>
 
-      <form id="form-username" class="username-form">
-        <div class="input-group">
-          <div class="input-with-icon">
-            <span class="input-icon">
-              <animate-icons name="at-sign" size="20"></animate-icons>
-            </span>
-            <input type="text" id="userInput" placeholder="Last.fm username" autocomplete="off" required />
-            <div class="period-picker-container">
-              <button type="button" id="periodPickerBtn" class="period-picker-btn" aria-label="Select period"
-                title="Select period">
-                <animate-icons name="calendar" size="24"></animate-icons>
-              </button>
-              <div id="periodTooltip" class="period-tooltip" role="tooltip">
-                <span class="period-tooltip-icon" aria-hidden="true">
-                  <animate-icons name="lightbulb" size="24" color="#e3e3e3"></animate-icons>
-                </span>
-                <span class="period-tooltip-text">You can change the period here.</span>
-                <span class="period-tooltip-arrow" aria-hidden="true"></span>
-              </div>
-              <div class="period-dropdown" id="periodDropdown">
-                <div class="period-dropdown-tabs">
-                  <button type="button" class="period-tab-btn active" data-tab="month">Month</button>
-                  <button type="button" class="period-tab-btn" data-tab="week">Week</button>
-                  <button type="button" class="period-tab-btn" data-tab="year">Year</button>
-                </div>
-                <div class="period-tab-content active" id="periodTabMonth">
-                  <button type="button" class="period-option selected" data-period="month" data-offset="0">
-                    <span class="period-option-title">Current Month</span>
-                    <span class="period-option-desc" id="currentMonthDesc"></span>
-                  </button>
-                  <button type="button" class="period-option" data-period="month" data-offset="-1">
-                    <span class="period-option-title">Last Month</span>
-                    <span class="period-option-desc" id="lastMonthDesc"></span>
-                  </button>
-                </div>
-                <div class="period-tab-content" id="periodTabWeek">
-                  <button type="button" class="period-option" data-period="week" data-offset="0">
-                    <span class="period-option-title">Current Week</span>
-                    <span class="period-option-desc" id="currentWeekDesc"></span>
-                  </button>
-                  <button type="button" class="period-option" data-period="week" data-offset="-1">
-                    <span class="period-option-title">Last Week</span>
-                    <span class="period-option-desc" id="lastWeekDesc"></span>
-                  </button>
-                </div>
-                <div class="period-tab-content" id="periodTabYear">
-                  <button type="button" class="period-option" data-period="year" data-offset="0">
-                    <span class="period-option-title">Last 365 Days</span>
-                    <span class="period-option-desc" id="currentYearDesc"></span>
-                  </button>
-                </div>
-              </div>
-            </div>
+      <div class="sunset-modal-body">
+        <p>
+          As of <strong>December 1</strong>, Last.fm requires a paid <strong>Last.fm Pro</strong> subscription to keep API keys active
+          (<a href="https://support.last.fm/t/api-keys-will-require-pro-from-1st-december/121030" target="_blank"
+            rel="noopener noreferrer" class="sunset-inline-link">official announcement</a>).
+          Because BubbleFM is a free, open-source project, the hosted service has been shut down.
+        </p>
+
+        <div class="sunset-callout">
+          <span class="sunset-callout-title">Continue for free on ListenDeck</span>
+          <p>
+            BubbleFM has migrated to <strong>ListenDeck</strong>, offering the same experience powered by
+            <strong>ListenBrainz</strong> instead of Last.fm.
+          </p>
+          <p>
+            You can keep using your <strong>Last.fm</strong> account by syncing your scrobbles with
+            <strong>ListenBrainz</strong>.
+          </p>
+          <div class="sunset-page-actions">
+            <a href="https://listendeck.vercel.app/" target="_blank" rel="noopener noreferrer"
+              class="btn-primary sunset-primary-cta">
+              <span>Visit ListenDeck</span>
+              <animate-icons name="external-link" size="18"></animate-icons>
+            </a>
           </div>
-          <button type="submit" id="btnIr" class="btn-primary">View Stats</button>
         </div>
-      </form>
 
-      <p class="signup-link">
-        Charts is migrating to ListenDeck.
-        <a href="https://listendeck.vercel.app/charts/" target="_blank" rel="noopener noreferrer">Try it on ListenDeck!</a>
-      </p>
+        <div class="sunset-callout">
+          <span class="sunset-callout-title">Lyrics &amp; Cards moved to ListenDeck</span>
+          <div class="sunset-quick-links">
+            <a href="https://listendeck.vercel.app/lyrics/" target="_blank" rel="noopener noreferrer"
+              class="sunset-inline-link">
+              <span>Open Lyrics</span>
+              <animate-icons name="external-link" size="14"></animate-icons>
+            </a>
+            <a href="https://listendeck.vercel.app/cards/" target="_blank" rel="noopener noreferrer"
+              class="sunset-inline-link">
+              <span>Open Cards</span>
+              <animate-icons name="external-link" size="14"></animate-icons>
+            </a>
+          </div>
+        </div>
 
-      <p id="mensagemErro" class="error-message"></p>
-    </section>
-
-    <div class="landing-features">
-      <section class="feature-section">
-        <div class="feature-content">
-          <h2>Detailed Monthly <span class="highlight-serif">Listening</span> Estimates</h2>
+        <div class="sunset-callout">
+          <span class="sunset-callout-title">Run locally with BYOK</span>
           <p>
-            BubbleFM calculates precise monthly estimates of your listening time, daily averages, and music vibe from
-            your Last.fm scrobbles. Explore rankings of your top artists, tracks, and albums for any month.
+            BubbleFM remains open-source on GitHub and will continue to work locally using your own Last.fm API key (<strong>BYOK</strong>).
           </p>
+          <a href="https://github.com/snw-mint/bubblefm" target="_blank" rel="noopener noreferrer"
+            class="sunset-inline-link">
+            <span>github.com/snw-mint/bubblefm</span>
+            <animate-icons name="external-link" size="14"></animate-icons>
+          </a>
         </div>
-        <div class="feature-image-container">
-          <img src="assets/leading/solo-screen.webp" alt="Monthly Listening Estimates" class="feature-img"
-            loading="lazy" />
-        </div>
-      </section>
-
-      <section class="feature-section reverse">
-        <div class="feature-content">
-          <h2>Generate Aesthetic, Shareable <span class="highlight-serif">Reports</span></h2>
-          <p>
-            Turn your monthly listening statistics into stunning recap reports. Crafted with album artwork and
-            customizable palettes, perfectly sized to share on Instagram Stories and socials.
-          </p>
-        </div>
-        <div class="feature-image-container">
-          <img src="assets/leading/solo-cards.webp" alt="Shareable Music Reports" class="feature-img" loading="lazy" />
-        </div>
-      </section>
-    </div>
-
-    <section class="support-section">
-      <img src="/logo.svg" alt="BubbleFM Logo" class="support-logo" />
-      <h2>Support <span class="highlight-serif">BubbleFM</span></h2>
-      <p>
-        BubbleFM is free and open-source. If you enjoy using it, consider buying me a coffee to support development and server costs!
-      </p>
-      <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer" class="btn-bmac">
-        <animate-icons name="coffee" size="20"></animate-icons>
-        <span>Buy Me a Coffee</span>
-      </a>
+      </div>
     </section>
   </main>
 
-  <footer class="app-footer">
-    <div class="footer-info">
-      <span class="info-line-1">
-        ©
-        <span id="currentYear">2026</span>
-        BubbleFM.
-      </span>
-      <span class="separator">|</span>
-      <span class="info-line-3">
-        by
-        <a href="https://github.com/snw-mint/" target="_blank" rel="noopener noreferrer">Snow Mint</a>
-      </span>
-    </div>
-    <div class="footer-links">
-      <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
-      <span class="dot">•</span>
-      <a href="https://github.com/snw-mint/bubblefm" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
-      <span class="dot">•</span>
-      <a href="privacy.html">Privacy Policy</a>
-      <span class="dot">•</span>
-      <a href="terms.html">Terms of Use</a>
-      <span class="dot">•</span>
-      <a href="https://github.com/snw-mint/bubblefm/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-      <span class="dot">•</span>
-      <span class="versao">v1.0.0</span>
-    </div>
-  </footer>
   <script type="module" src="/js/unified.js"></script>
 </body>
 

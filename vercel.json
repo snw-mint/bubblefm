@@ -1,5 +1,48 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": "vite"
+  "framework": "vite",
+  "redirects": [
+    {
+      "source": "/lyrics",
+      "destination": "https://listendeck.vercel.app/lyrics/",
+      "permanent": true
+    },
+    {
+      "source": "/lyrics/:path*",
+      "destination": "https://listendeck.vercel.app/lyrics/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/cards",
+      "destination": "https://listendeck.vercel.app/cards/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/:path*",
+      "destination": "https://listendeck.vercel.app/cards/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/match",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/match/:path*",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
 }
